@@ -322,7 +322,8 @@ class TestRunTaskWithConditions:
         """Test task with matching platform condition."""
         import platform
 
-        current_platform = platform.system().lower()
+        # to match behavior in TestPlatformCondition
+        current_platform = "macos" if platform.system() == "Darwin" else platform.system().lower()
 
         config_file = tmp_path / "uvt.toml"
         config_file.write_text(
